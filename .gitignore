@@ -1,0 +1,52 @@
+# Secrets & credentials (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+secrets.*
+credentials.*
+
+# Runtime captures, recordings & logs
+captures/
+recordings/
+logs/
+*.log
+*.wav
+*.pcm
+*.mp4
+*.avi
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Rust / Cargo
+target/
+open_skydive_core/target/
+Cargo.lock
+
+# Private planning docs & local prompts (never push)
+MASTER_PLAN.md
+FURTHER_PLAN.md
+private/
+prompts/
+
+# OS & IDE
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
