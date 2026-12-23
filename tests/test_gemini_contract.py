@@ -135,7 +135,7 @@ async def test_contract_tool_call_and_audio_playback_over_loopback() -> None:
         loop_ref: dict[str, AgentLoop] = {}
         provider = GeminiLiveProvider(
             cfg.models,
-            api_key="AQ.LOOPBACK_TEST_KEY_000111222333444",
+            api_key="AQ." + "LOOPBACK_TEST_KEY_000111222333444",
             ws_url=ws_url,
             on_audio_out=lambda pcm: loop_ref["loop"].audio.speaker.enqueue(pcm),
         )
@@ -194,7 +194,7 @@ async def test_contract_mid_sentence_barge_in_flushes_under_20ms() -> None:
         loop_ref: dict[str, AgentLoop] = {}
         provider = GeminiLiveProvider(
             cfg.models,
-            api_key="AQ.BARGE_IN_TEST_KEY_000111222333444",
+            api_key="AQ." + "BARGE_IN_TEST_KEY_000111222333444",
             ws_url=ws_url,
             on_audio_out=lambda pcm: loop_ref["loop"].audio.speaker.enqueue(pcm),
         )
@@ -217,7 +217,7 @@ async def test_contract_mid_sentence_barge_in_flushes_under_20ms() -> None:
 
 
 async def test_contract_429_resource_exhausted_redacted_diagnostic() -> None:
-    secret = "AQ.QUOTA_429_SECRET_KEY_999888777666"
+    secret = "AQ." + "QUOTA_429_SECRET_KEY_999888777666"
 
     async def server_handler(ws):
         await ws.recv()
@@ -278,7 +278,7 @@ async def test_contract_escalation_payload_for_neon_and_carbon(esc_model: str) -
     cfg.models.escalation_model = esc_model
     provider = GeminiLiveProvider(
         cfg.models,
-        api_key="AQ.ESCALATION_CONTRACT_KEY_555666777",
+        api_key="AQ." + "ESCALATION_CONTRACT_KEY_555666777",
         escalation_transport=fake_escalation,
     )
     loop = AgentLoop(

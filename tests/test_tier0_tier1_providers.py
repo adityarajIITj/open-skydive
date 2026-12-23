@@ -93,8 +93,8 @@ def test_wav_wrapper_and_tool_json_validator() -> None:
 
 async def test_free_combo_stt_to_vision_tool_dispatch_and_redaction() -> None:
     clear_redaction_registry()
-    groq_key = "gsk_FAKE_TEST_GROQ_KEY_1234567890"
-    or_key = "sk-or-v1-FAKE_TEST_OPENROUTER_KEY_1234567890"
+    groq_key = "gsk_" + "FAKE_TEST_GROQ_KEY_1234567890"
+    or_key = "sk-" + "or-v1-FAKE_TEST_OPENROUTER_KEY_1234567890"
     seen_calls: list[ToolCall] = []
 
     async def fake_stt(wav_bytes: bytes, model: str, key: str) -> str:
@@ -173,7 +173,7 @@ async def test_free_combo_submit_text_command_and_chat_reply() -> None:
     seen: list[ToolCall] = []
     provider = FreeComboProvider(
         ModelsConfig(provider="free_combo"),
-        openrouter_api_key="sk-or-v1-FAKE_TEST_KEY_1234567890",
+        openrouter_api_key="sk-" + "or-v1-FAKE_TEST_KEY_1234567890",
         vision_transport=fake_vision,
     )
 

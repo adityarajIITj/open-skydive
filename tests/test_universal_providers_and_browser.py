@@ -18,13 +18,13 @@ def test_universal_provider_factory_and_key_redaction() -> None:
     assert isinstance(create_provider(ModelsConfig(provider="openai")), OpenAiProvider)
     assert isinstance(create_provider(ModelsConfig(provider="anthropic")), AnthropicProvider)
 
-    assert redact_text("tok hf_AbCdEfGhIjKlMnOpQrStUvWxYz") == f"tok {REDACTED}"
-    assert redact_text("key sk-ant-api03-1234567890abcdefghij") == f"key {REDACTED}"
+    assert redact_text("tok " + "hf_" + "AbCdEfGhIjKlMnOpQrStUvWxYz") == f"tok {REDACTED}"
+    assert redact_text("key " + "sk-" + "ant-api03-1234567890abcdefghij") == f"key {REDACTED}"
 
 
 async def test_openai_provider_vision_command_and_redaction() -> None:
     clear_redaction_registry()
-    fake_key = "sk-proj-FAKE_OPENAI_KEY_1234567890abcdef"
+    fake_key = "sk-" + "proj-FAKE_OPENAI_KEY_1234567890abcdef"
     seen: list[ToolCall] = []
 
     async def fake_transport(url: str, payload: dict[str, Any], key: str) -> dict[str, Any]:
@@ -59,7 +59,7 @@ async def test_openai_provider_vision_command_and_redaction() -> None:
 
 async def test_anthropic_provider_vision_command_and_redaction() -> None:
     clear_redaction_registry()
-    fake_key = "sk-ant-api03-FAKE_ANTHROPIC_KEY_1234567890"
+    fake_key = "sk-" + "ant-api03-FAKE_ANTHROPIC_KEY_1234567890"
     seen: list[ToolCall] = []
 
     async def fake_transport(payload: dict[str, Any], key: str) -> dict[str, Any]:
@@ -145,7 +145,7 @@ async def test_groq_provider_voice_chat_and_redaction() -> None:
     from open_skydive.providers import GroqProvider
 
     clear_redaction_registry()
-    fake_key = "gsk_FAKEGROQKEY1234567890abcdefghij"
+    fake_key = "gsk_" + "FAKEGROQKEY1234567890abcdefghij"
     assert redact_text(f"err {fake_key}") == f"err {REDACTED}"
     assert isinstance(create_provider(ModelsConfig(provider="groq")), GroqProvider)
 

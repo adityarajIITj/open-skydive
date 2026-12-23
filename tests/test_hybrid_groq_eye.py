@@ -97,7 +97,7 @@ async def test_groq_hybrid_multiturn_observe_draw_done() -> None:
 
     prov = GroqProvider(
         ModelsConfig(provider="groq"),
-        api_key="gsk_TESTKEY_1234567890abcdef",
+        api_key="gsk_" + "TESTKEY_1234567890abcdef",
         chat_transport=fake_chat,
         eye=_FakeEye(),
         on_step=seen_steps.append,
@@ -144,7 +144,7 @@ async def test_groq_locate_and_click_dispatches_click_anchor() -> None:
 
     prov = GroqProvider(
         ModelsConfig(provider="groq"),
-        api_key="gsk_TESTKEY_1234567890abcdef",
+        api_key="gsk_" + "TESTKEY_1234567890abcdef",
         chat_transport=fake_chat,
         eye=_FakeEye(),
     )

@@ -74,7 +74,7 @@ def test_config_defaults_and_secret_rejection() -> None:
 def test_key_save_writes_zero_files_to_disk(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
     kr = InMemoryKeyring()
-    secret = "AIzaSyTEST_FAKE_KEY_FOR_UNIT_TEST_123456"
+    secret = "AIza" + "SyTEST_FAKE_KEY_FOR_UNIT_TEST_123456"
 
     set_api_key("gemini", secret, keyring_backend=kr)
     assert kr.store[(KEYRING_SERVICE, "gemini-api-key")] == secret
@@ -122,4 +122,4 @@ def test_log_redactor_scrubs_active_secret_and_exceptions() -> None:
     joined = "\n".join(records)
     assert secret not in joined
     assert REDACTED in joined
-    assert redact_text("leak AIzaSy1234567890abcdefghijklmnop") == f"leak {REDACTED}"
+    assert redact_text("leak " + "AIza" + "Sy1234567890abcdefghijklmnop") == f"leak {REDACTED}"

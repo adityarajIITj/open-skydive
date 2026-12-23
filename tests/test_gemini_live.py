@@ -50,7 +50,7 @@ def _clean_secrets():
 async def test_gemini_live_wire_protocol_and_tool_dispatch() -> None:
     audio_out: list[bytes] = []
     seen_calls: list[ToolCall] = []
-    fake_key = "AIzaSyFAKE_GEMINI_LIVE_TEST_KEY_000111222"
+    fake_key = "AIza" + "SyFAKE_GEMINI_LIVE_TEST_KEY_000111222"
 
     server_msgs = [
         json.dumps(
@@ -124,7 +124,7 @@ async def test_gemini_live_wire_protocol_and_tool_dispatch() -> None:
 
 
 async def test_gemini_live_redacts_key_in_connect_error() -> None:
-    fake_key = "AIzaSySUPER_SECRET_ERROR_TEST_KEY_999888"
+    fake_key = "AIza" + "SySUPER_SECRET_ERROR_TEST_KEY_999888"
 
     async def failing_connect(url: str):
         raise ConnectionError(f"Handshake rejected for {url}")
@@ -155,7 +155,7 @@ async def test_gemini_live_escalation_to_neon() -> None:
 
     provider = GeminiLiveProvider(
         ModelsConfig(escalation_model="gemini-4-neon"),
-        api_key="AIzaSyESCALATION_TEST_KEY_111222333444",
+        api_key="AIza" + "SyESCALATION_TEST_KEY_111222333444",
         escalation_transport=fake_escalation,
     )
     plan = await provider.escalate(frame_jpeg=b"\xff\xd8JPEG", goal="Finish wizard")

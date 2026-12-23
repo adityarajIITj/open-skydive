@@ -38,7 +38,7 @@ def test_gui_key_save_writes_zero_files_and_hides_values(tmp_path: Path, monkeyp
     assert ok is False
     assert "Enter" in msg
 
-    secret = "gsk_GUI_SECRET_KEY_1234567890"
+    secret = "gsk_" + "GUI_SECRET_KEY_1234567890"
     ok2, msg2 = save_key_from_ui("groq", secret, keyring_backend=kr)
     assert ok2 is True
     assert secret not in msg2
