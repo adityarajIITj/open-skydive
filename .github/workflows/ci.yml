@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  secret-scan:
+    name: gitleaks secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  test-windows:
+    name: Cargo check/test & pytest (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install CMake and NASM
+        run: choco install cmake nasm -y
+      - name: Install Python dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install maturin pytest pytest-asyncio keyring websockets pillow numpy
+      - name: Cargo check & test
+        working-directory: open_skydive_core
+        run: |
+          cargo check
+          cargo test
+      - name: Build native extension
+        run: maturin develop --manifest-path open_skydive_core/Cargo.toml
+      - name: Run pytest suite
+        run: pytest -v
+
+  build-wheels:
+    name: Build win_amd64 wheel (Python ${{ matrix.python-version }})
+    runs-on: windows-latest
+    needs: test-windows
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install CMake and NASM
+        run: choco install cmake nasm -y
+      - name: Build wheel
+        uses: PyO3/maturin-action@v1
+        with:
+          args: --release --manifest-path open_skydive_core/Cargo.toml --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-cp${{ matrix.python-version }}-win_amd64
+          path: dist/*.whl
