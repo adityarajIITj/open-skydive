@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default permissions for open-skydive v2 Studio",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

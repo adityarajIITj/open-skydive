@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  /* Better Stack-inspired design tokens (getdesign.md) */
+  --bg: #0f101a;
+  --surface: rgba(19, 21, 34, 0.72);
+  --surface-solid: #131522;
+  --surface-hi: rgba(27, 30, 48, 0.82);
+  --border: rgba(152, 164, 247, 0.14);
+  --border-hi: rgba(152, 164, 247, 0.28);
+  --accent: #98a4f7;
+  --accent-glow: rgba(152, 164, 247, 0.30);
+  --ok: #2dd480;
+  --warn: #f6b33d;
+  --danger: #ff5c66;
+  --muted: #8b94b3;
+  --blur: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Helvetica Now Text", "Helvetica Now Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(920px 520px at 14% -10%, rgba(152, 164, 247, 0.14), transparent 62%),
+    radial-gradient(760px 460px at 88% 108%, rgba(45, 212, 128, 0.08), transparent 58%),
+    var(--bg);
+  color: #f0f2fc;
+}
+
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.glass-hi {
+  background: var(--surface-hi);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--border-hi);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.mono {
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
+}
+
+.focus-ring:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.36);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Cursor-tracking spotlight card sheen (pure CSS variables, 0 React re-renders) */
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--sc, rgba(94, 139, 255, 0.16)),
+    transparent 60%
+  );
+  z-index: 1;
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Ambient subtle dot-matrix canvas background (React Bits style) */
+.dot-bg {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Animated border shimmer sweep */
+@keyframes beam-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.beam-ring {
+  animation: beam-spin 6s linear infinite;
+}
