@@ -1,0 +1,46 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "open-skydive"
+version = "2.0.0a1"
+description = "General-purpose zero-shot Windows desktop OS-agent runtime (Rust core + Tauri v2 Studio)"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "keyring>=25.0",
+    "websockets>=13.0",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+audio = [
+    "sounddevice>=0.5",
+]
+local = [
+    "huggingface-hub>=0.27",
+    "onnxruntime-gpu[cuda,cudnn]>=1.20",
+    "numpy>=2.0",
+]
+dev = [
+    "maturin>=1.7,<2.0",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[project.scripts]
+open-skydive = "open_skydive.__main__:main"
+
+[tool.maturin]
+manifest-path = "open_skydive_core/Cargo.toml"
+module-name = "open_skydive_core"
+bindings = "pyo3"
+features = ["pyo3/extension-module"]
+python-packages = ["open_skydive"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
